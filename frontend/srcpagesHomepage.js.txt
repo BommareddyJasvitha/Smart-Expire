@@ -1,0 +1,131 @@
+// src/pages/Homepage.js
+import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import './Homepage.css';
+
+const Homepage = () => {
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [isDarkMode, setIsDarkMode] = useState(false);
+  const navigate = useNavigate();
+
+  const slides = [
+    {
+      image: 'https://images.unsplash.com/photo-1511895426328-dc8714191300?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80',
+      title: 'Welcome to LoomIQ',
+      subtitle: 'Connecting Weavers with Resources'
+    },
+    {
+      image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=2058&q=80',
+      title: 'Premium Materials',
+      subtitle: 'Discover the finest weaving materials'
+    },
+    {
+      image: 'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?ixlib=rb-4.0.3&auto=format&fit=crop&w=1915&q=80',
+      title: 'Community Resources',
+      subtitle: 'Find tools and support for your craft'
+    }
+  ];
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % slides.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [slides.length]);
+
+  const handleLogin = () => {
+    navigate('/login');
+  };
+
+  const handleRegister = () => {
+    navigate('/register');
+  };
+
+  return (
+    <div className={`homepage ${isDarkMode ? 'dark-theme' : 'light-theme'}`}>
+      <header className="homepage-header">
+        <div className="header-content">
+          <h1 className="logo">LoomIQ</h1>
+          <div className="header-controls">
+            <button 
+              className="theme-toggle"
+              onClick={() => setIsDarkMode(!isDarkMode)}
+            >
+              {isDarkMode ? '☀️' : '🌙'}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main className="homepage-main">
+        <div className="slideshow-container">
+          {slides.map((slide, index) => (
+            <div
+              key={index}
+              className={`slide ${index === currentSlide ? 'active' : ''}`}
+              style={{ backgroundImage: `url(${slide.image})` }}
+            >
+              <div className="slide-overlay">
+                <div className="slide-content">
+                  <h2>{slide.title}</h2>
+                  <p>{slide.subtitle}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+          
+          <div className="slideshow-indicators">
+            {slides.map((_, index) => (
+              <button
+                key={index}
+                className={`indicator ${index === currentSlide ? 'active' : ''}`}
+                onClick={() => setCurrentSlide(index)}
+              />
+            ))}
+          </div>
+        </div>
+
+        <div className="cta-section">
+          <div className="cta-content">
+            <h2>Join the Weaving Community</h2>
+            <p>Connect with fellow weavers, discover materials, and grow your craft</p>
+            <div className="cta-buttons">
+              <button className="cta-btn primary" onClick={handleLogin}>
+                Sign In
+              </button>
+              <button className="cta-btn secondary" onClick={handleRegister}>
+                Create Account
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div className="features-section">
+          <div className="features-grid">
+            <div className="feature-card">
+              <div className="feature-icon">🧵</div>
+              <h3>Material Marketplace</h3>
+              <p>Find quality yarns, dyes, and weaving materials from trusted suppliers</p>
+            </div>
+            <div className="feature-card">
+              <div className="feature-icon">🗺️</div>
+              <h3>Local Resources</h3>
+              <p>Discover weaving centers, tools, and services near you</p>
+            </div>
+            <div className="feature-card">
+              <div className="feature-icon">👥</div>
+              <h3>Community</h3>
+              <p>Connect with weavers and share knowledge and techniques</p>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer className="homepage-footer">
+        <p>&copy; 2024 LoomIQ. Preserving the art of weaving.</p>
+      </footer>
+    </div>
+  );
+};
+
+export default Homepage;

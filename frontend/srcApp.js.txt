@@ -1,0 +1,25 @@
+// src/App.js
+import React from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import Homepage from './pages/Homepage';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import WeaverDashboard from './pages/WeaverDashboard';
+import UserDashboard from './pages/UserDashboard';
+import './App.css';
+
+function App(){
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path='/' element={<Homepage />} />
+        <Route path='/login' element={<Login />} />
+        <Route path='/register' element={<Register />} />
+        <Route path='/weaver' element={<WeaverDashboard />} />
+        <Route path='/user' element={<UserDashboard />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+export default App;

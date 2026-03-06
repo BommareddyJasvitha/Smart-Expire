@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smart Expiry</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Smart Expiry</h1>
+    <form id="itemForm">
+      <input id="name" placeholder="Product name" required />
+      <input id="purchaseDate" type="date" required />
+      <input id="expiryDate" type="date" required />
+      <input id="notes" placeholder="Notes (optional)" />
+      <button type="submit">Add item</button>
+    </form>
+    <section class="controls">
+      <label>Reminder window (days): <input id="reminderDays" type="number" min="1" max="30" value="3" /></label>
+      <button id="checkNow">Check now</button>
+    </section>
+    <ul id="itemsList"></ul>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
